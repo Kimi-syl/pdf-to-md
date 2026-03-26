@@ -1,71 +1,50 @@
 # PDF to Markdown Converter
 
-A simple web application that converts PDF files to Markdown format.
+A web application that converts PDF files to Markdown format.
+
+## Run on Replit
+
+1. Open this project in Replit
+2. Click **Run** (or press `F5`)
+3. The app will start on port 5000
+4. Upload your PDF and get Markdown instantly!
+
+## Run Locally
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the app
+python main.py
+```
+
+Then open http://localhost:5000
 
 ## Features
 
-- Upload PDF files via drag & drop or file picker
+- Drag & drop PDF upload
 - Extract text from all pages
-- Convert tables to Markdown format
-- Copy to clipboard or download as .md file
-- Clean, modern UI
-
-## Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/pdf-to-md.git
-cd pdf-to-md
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-## Usage
-
-```bash
-# Run the web application
-python app.py
-```
-
-Open your browser and navigate to `http://localhost:5000`
-
-## CLI Usage
-
-You can also use the command-line interface:
-
-```bash
-# Convert and print to stdout
-python pdf_to_md.py document.pdf
-
-# Save to specific file
-python pdf_to_md.py document.pdf -o output.md
-
-# Save to directory
-python pdf_to_md.py document.pdf -o output_folder/
-```
+- Convert tables to Markdown
+- Copy to clipboard
+- Download as .md file
 
 ## Project Structure
 
 ```
 pdf-to-md/
-├── app.py              # Flask web application
-├── pdf_to_md.py        # Core conversion logic
+├── main.py           # Entry point
+├── pdf_to_md.py      # Conversion logic
 ├── templates/
-│   └── index.html      # Frontend HTML template
-├── requirements.txt    # Python dependencies
-└── README.md           # This file
+│   └── index.html    # Frontend UI
+├── requirements.txt  # Dependencies
+├── replit.nix        # Replit environment
+├── .replit           # Replit config
+└── README.md
 ```
 
-## Tech Stack
+## Deploy
 
-- **Backend**: Python, Flask, pdfplumber, PyPDF2
-- **Frontend**: HTML, Tailwind CSS, Vanilla JavaScript
-
-## License
-
-MIT License
+- **Replit**: Just open and click Run
+- **Railway**: Connect GitHub repo, set `python main.py`
+- **Render**: Connect repo, set build command `pip install -r requirements.txt`, run command `gunicorn main:app`
